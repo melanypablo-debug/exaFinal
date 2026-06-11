@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Examen Final - Juan Perez Lopez</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <div class="site-title">EXAMEN FINAL DE MELANY JHSOEL PABLO MAMANI (parte 1)</div>
+
+  <div class="layout">
+
+    <!-- MENU -->
+    <nav class="menu">
+      <h3>MENU</h3>
+      <button class="menu-btn active" onclick="showPage('bienvenida', this)">BIENVENIDA</button>
+      <button class="menu-btn" onclick="showPage('perfil', this)">PERFIL</button>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="content">
+
+      <!-- PAGINA BIENVENIDA -->
+      <div id="bienvenida" class="page active">
+        <div class="carousel-wrapper">
+          <div class="carousel-track" id="track">
+
+            <div class="slide" style="background: linear-gradient(135deg, #1a1a2e, #0f3460);">
+              <div class="slide-overlay"></div>
+              <div class="slide-content">
+                <h2>Mundial 2026</h2>
+                <p>Lorem ipsum dolor sit amet consectetur adipiscing elit</p>
+              </div>
+            </div>
+
+            <div class="slide" style="background: linear-gradient(135deg, #006847, #ce1126);">
+              <div class="slide-overlay"></div>
+              <div class="slide-content">
+                <h2>Ceremonia de Apertura</h2>
+                <p>Sed do eiusmod tempor incididunt ut labore et dolore magna</p>
+              </div>
+            </div>
+
+            <div class="slide" style="background: linear-gradient(135deg, #2c3e50, #3498db);">
+              <div class="slide-overlay"></div>
+              <div class="slide-content">
+                <h2>Mexico vs Sudafrica</h2>
+                <p>Ut enim ad minim veniam quis nostrud exercitation ullamco</p>
+              </div>
+            </div>
+
+            <div class="slide" style="background: linear-gradient(135deg, #7b1fa2, #e91e63);">
+              <div class="slide-overlay"></div>
+              <div class="slide-content">
+                <h2>Artistas en Escena</h2>
+                <p>Duis aute irure dolor in reprehenderit in voluptate velit</p>
+              </div>
+            </div>
+
+            <div class="slide" style="background: linear-gradient(135deg, #1b5e20, #2e7d32);">
+              <div class="slide-overlay"></div>
+              <div class="slide-content">
+                <h2>48 Selecciones</h2>
+                <p>Excepteur sint occaecat cupidatat non proident sunt in culpa</p>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="carr-btn prev" onclick="moverSlide(-1)">&#8249;</button>
+          <button class="carr-btn next" onclick="moverSlide(1)">&#8250;</button>
+          <div class="carr-dots" id="dots"></div>
+        </div>
+
+        <p class="carr-counter" id="counter">1 / 5</p>
+
+        <p class="welcome-desc">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+          incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+          exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+
+        <!-- =============================================
+             IMAGEN BIENVENIDA - reemplaza el src con
+             la ruta de tu imagen, ej: ./imag/foto.jpg
+        ============================================= -->
+        <img src="./imag/bienvenida.jpg" alt="Imagen de bienvenida"
+             style="width:100%; margin-top:12px; border:1px solid #c2496a;" />
+
+      </div>
+
+      <!-- PAGINA PERFIL -->
+      <div id="perfil" class="page">
+        <p class="perfil-title">Mi Perfil</p>
+        <p class="grid-label">Inicial del nombre: <strong>M</strong></p>
+        <div class="pixel-grid" id="pixelGrid"></div>
+
+        <!-- =============================================
+             IMAGEN PERFIL - reemplaza el src con
+             la ruta de tu imagen, ej: ./imag/foto.jpg
+        ============================================= -->
+        <img src="./imag/perfil2.jpg" alt="Foto de perfil"
+             style="width:100%; margin-top:12px; border:1px solid #c2496a;" />
+
+      </div>
+
+    </main>
+
+    <!-- PUBLICIDAD -->
+    <aside class="sidebar">
+      <h3>Publicidad</h3>
+
+      <!-- =============================================
+           IMAGEN SIDEBAR - ya tienes esta imagen,
+           solo cambia el nombre si necesitas otra
+      ============================================= -->
+      <div class="ad-box">
+        <img src="./imag/perfil.jfif" alt="Publicidad 1" />
+      </div>
+
+      <!-- =============================================
+           TARJETA INFO - agrega nombre y descripcion,
+           y opcionalmente una imagen pequeña
+      ============================================= -->
+      <div class="ad-card">
+        <img src="./imag/card.jpg" alt="Info"
+             style="width:100%; margin-bottom:6px;" />
+        <p>Tu nombre aqui</p>
+        <p>Tu descripcion aqui</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <div class="footer">Disenado por: Meelany Jhsoel Pablo Mamani, 2026</div>
+
+</div>
+
+<script>
+  // CARRUSEL
+  var total = 5;
+  var current = 0;
+  var autoTimer;
+
+  var track = document.getElementById('track');
+  var dotsContainer = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+
+  for (var i = 0; i < total; i++) {
+    var btn = document.createElement('button');
+    btn.className = 'dot' + (i === 0 ? ' active' : '');
+    btn.setAttribute('data-index', i);
+    btn.onclick = function() { irA(parseInt(this.getAttribute('data-index'))); };
+    dotsContainer.appendChild(btn);
+  }
+
+  function irA(n) {
+    current = (n + total) % total;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    var dots = document.querySelectorAll('.dot');
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].className = 'dot' + (i === current ? ' active' : '');
+    }
+    counter.textContent = (current + 1) + ' / ' + total;
+    resetAuto();
+  }
+
+  function moverSlide(dir) { irA(current + dir); }
+
+  function resetAuto() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(function() { irA(current + 1); }, 3500);
+  }
+
+  resetAuto();
+
+  // MENU
+  function showPage(id, btn) {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+    var btns = document.querySelectorAll('.menu-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // GRILLA LETRA M
+  var J = [
+    [1, 0, 0, 0, 0, 0, 1],
+    [1, 1, 0, 0, 0, 1, 1],
+    [1, 1, 1, 0, 1, 1, 1],
+    [1, 1, 0, 1, 0, 1, 1],
+    [1, 1, 0, 0, 0, 1, 1],
+    [1, 1, 0, 0, 0, 1, 1],
+    [1, 1, 0, 0, 0, 1, 1],
+    [1, 1, 0, 0, 0, 1, 1],
+    [1, 1, 0, 0, 0, 1, 1]
+  ];
+
+  var grid = document.getElementById('pixelGrid');
+  for (var r = 0; r < J.length; r++) {
+    for (var c = 0; c < J[r].length; c++) {
+      var div = document.createElement('div');
+      div.className = 'cell' + (J[r][c] ? ' on' : '');
+      grid.appendChild(div);
+    }
+  }
+</script>
+
+</body>
+</html>
